@@ -40,7 +40,8 @@ def feature_extraction(data):
 
     for i in range(fe_start_index, len(data)):
         timestamp = data[i][0]
-        last_remote_timestamp = "{:.12f}".format(float(timestamp) - float(data[i-1][0]))
+        #Kept as a number (rounded to 12 decimals) so the feature matrix stays numeric
+        last_remote_timestamp = round(float(timestamp) - float(data[i-1][0]), 12)
         stream_id = data[i][1]
         prev_stream_id = data[i-1][1]
         prev_prev_stream_id = data[i-2][1]
@@ -60,8 +61,11 @@ def feature_extraction(data):
 def write_output(data, labels, output_file):
     with open(output_file, 'w+') as file:
         for i in range(len(data)):
+            row = list(data[i])
+            #last_remote_timestamp is written with 12 fixed decimals, as in the published ml_dataset
+            row[1] = "{:.12f}".format(row[1])
             #Merge data and labels and write.
-            file.write(','.join(map(str, data[i] + [labels[i]])) + '\n')
+            file.write(','.join(map(str, row + [labels[i]])) + '\n')
             
 def mac_to_decimal(mac_address):
     return int(''.join(mac_address.split('-')), 16)

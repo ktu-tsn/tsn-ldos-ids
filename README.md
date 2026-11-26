@@ -17,7 +17,7 @@ This project is executed through the **main script** (`main.py`). The workflow i
 - Loads raw datasets (normal and attack scenarios).
 - Processes data, extracts features, and saves the ML-ready dataset.
 - Executes all scenarios using all ML models.
-- Stores results in `output/results.txt`.
+- Stores the results of each run in a new file, `output/results_<YYYYMMDD_HHMMSS>.txt`. The published results in `output/results.txt` are not modified.
 - To run only selected models, **comment out the unwanted models** in the `ml_methods` list inside `classification.py`.
 
 
@@ -35,10 +35,11 @@ This project is executed through the **main script** (`main.py`). The workflow i
 
 ## Project Structure
 ```
-TSN-LDoS-IDS/
+tsn-ldos-ids/
 │
 ├── output/
-│   └── results.txt           # Performance results (created/updated by main.py)
+│   ├── results.txt           # Published performance results (not modified by main.py)
+│   └── results_<date_time>.txt  # Results of each new run (created by main.py)
 │
 ├── src/
 │   ├── main.py               # Main orchestrator script
@@ -66,7 +67,14 @@ TSN-LDoS-IDS/
 
 ## Installation and Usage
 
-1. Make sure you have Python 3.7+ installed. Then install the required packages:
+1. Clone or download this repository and go to its folder (a ZIP download is extracted as `tsn-ldos-ids-main`):
+
+```bash
+git clone https://github.com/ktu-tsn/tsn-ldos-ids.git
+cd tsn-ldos-ids
+```
+
+2. Make sure you have Python 3.9–3.12 installed (tested with Python 3.10). Then install the required packages:
 
 ```bash
 pip install -r requirements.txt
@@ -74,25 +82,20 @@ pip install -r requirements.txt
 Alternatively, install them individually:
 
 ```bash
-pip install numpy scikit-learn imbalanced-learn xgboost lightgbm
+pip install numpy==1.26.4 scikit-learn==1.4.2 xgboost==2.0.3 lightgbm==4.3.0
 ```
 
-2. Clone or download this repository.
+The versions are pinned because newer XGBoost and LightGBM releases give slightly different results from those in `output/results.txt`.
 
 3. Check raw scenario data (both normal and attacks) in the correct folders:
 
 - Normal: tsn_dataset/raw_dataset/normal_scenario/
 - Attack: tsn_dataset/raw_dataset/attack_scenarios/
 
-4. Navigate to the src/ folder
+4. Run the main script (it can also be started from any other directory):
 
 ```bash
-cd TSN-IDS/src
-```
-5. Run the main script:
-
-```bash
-python main.py
+python src/main.py
 ```
 
 ## Dataset Explanation
